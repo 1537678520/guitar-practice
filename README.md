@@ -74,7 +74,15 @@ python3 tools/analyze_wav.py samples/guitar_ref.wav
 
 纯标准库实现（`wave` + 自写 FFT），不依赖 numpy。用于对比合成音和真实电吉他的频段分布、频谱重心、低频基频峰。
 
-### 4. 看展示站点
+### 4. 直接装 APK 试听
+
+原 App 的 v1.0 安装包（`com.guitar.practice`，7.2 MB，Android 7.0+）：
+
+**[⬇ guitar-practice-1.0.apk](https://github.com/1537678520/guitar-practice/releases/download/v1.1.0/guitar-practice-1.0.apk)**
+
+SHA-256 `2e657dd3925328ee23a74c4ac8d83bf97df7e12256546539337546e062041cdf`，校验方法见 [releases/1.0/README.md](releases/1.0/README.md)。
+
+### 5. 看展示站点
 
 在线版：**https://1537678520.github.io/guitar-practice/**（GitHub Pages，`gh-pages` 分支）
 
