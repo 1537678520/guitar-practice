@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guitar Practice · 手机里的电吉他</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --amber:#FFB03A;
+    --amber-2:#FFC65C;
+    --amber-deep:#E8860F;
+    --green:#3EDC81;
+    --bg:#0B0B10;
+    --bg-2:#121218;
+    --card:#15151C;
+    --card-2:#1E1E26;
+    --line:#26262F;
+    --text:#E6E6EC;
+    --text-2:#8E8E9A;
+    --text-3:#5E5E6A;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- 顶部导航 ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,11,16,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:12px;height:64px}
+  .nav img{width:30px;height:30px;border-radius:8px}
+  .nav .brand{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--text)}
+  .nav .spacer{flex:1}
+  .nav a.link{font-size:13px;color:var(--text-2);padding:6px 10px;border-radius:8px;transition:.2s}
+  .nav a.link:hover{color:var(--amber);background:var(--card-2)}
+  @media(max-width:720px){.nav a.link{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+  .hero-veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(11,11,16,.25),rgba(11,11,16,.92) 72%)}
+  .hero-inner{position:relative;padding:104px 0 118px;text-align:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    color:var(--amber-2);background:rgba(255,176,58,.1);
+    border:1px solid rgba(255,176,58,.35);
+    padding:6px 14px;border-radius:999px;
+  }
+  .hero h1{
+    font-size:clamp(38px,7.4vw,76px);
+    line-height:1.06;letter-spacing:-.02em;
+    margin:26px 0 0;font-weight:800;
+  }
+  .hero h1 .em{
+    background:linear-gradient(120deg,var(--amber-2),var(--amber-deep));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .en{
+    font-family:var(--mono);font-size:clamp(11px,2.4vw,14px);
+    letter-spacing:.34em;color:var(--text-3);margin-top:22px;
+  }
+  .hero p.lead{
+    max-width:640px;margin:26px auto 0;font-size:clamp(14px,2.4vw,17px);
+    color:var(--text-2);
+  }
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 26px;border-radius:14px;font-size:14px;font-weight:700;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-main{
+    background:linear-gradient(180deg,var(--amber-2),var(--amber-deep));
+    color:#1A1207;box-shadow:0 10px 30px rgba(232,134,15,.28);
+  }
+  .btn-ghost{border:1px solid var(--line);color:var(--text-2);background:rgba(21,21,28,.7)}
+  .btn-ghost:hover{color:var(--amber);border-color:rgba(255,176,58,.4)}
+
+  .hero-stats{
+    position:relative;display:flex;justify-content:center;gap:clamp(18px,5vw,64px);
+    flex-wrap:wrap;padding:30px 0 42px;border-top:1px solid rgba(38,38,47,.7);
+  }
+  .stat .n{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--amber)}
+  .stat .l{font-size:11px;color:var(--text-3);letter-spacing:.1em}
+
+  /* ---------- 通用 section ---------- */
+  section{padding:96px 0}
+  .sec-head{max-width:680px;margin-bottom:56px}
+  .kicker{
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+    color:var(--amber);margin-bottom:14px;
+  }
+  h2{font-size:clamp(26px,4.2vw,38px);line-height:1.25;letter-spacing:-.01em;font-weight:800}
+  .sec-head p{color:var(--text-2);margin-top:16px;font-size:15px}
+
+  /* ---------- 亮点卡 ---------- */
+  .grid{display:grid;gap:18px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+  .card{
+    background:linear-gradient(160deg,var(--card),#101016);
+    border:1px solid var(--line);border-radius:20px;padding:26px;
+    transition:.22s ease;position:relative;overflow:hidden;
+  }
+  .card:hover{border-color:rgba(255,176,58,.35);transform:translateY(-3px)}
+  .card .ico{
+    width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(255,176,58,.11);border:1px solid rgba(255,176,58,.3);
+    font-size:18px;margin-bottom:16px;
+  }
+  .card h3{font-size:16px;font-weight:700;margin-bottom:8px}
+  .card p{font-size:13px;color:var(--text-2);line-height:1.75}
+  .tag{
+    display:inline-block;font-family:var(--mono);font-size:10px;
+    color:var(--text-3);border:1px solid var(--line);
+    padding:2px 8px;border-radius:6px;margin-top:14px;
+  }
+
+  /* ---------- 界面展示 ---------- */
+  .screens{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .phone-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:900px){.phone-row{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.phone-row{grid-template-columns:1fr}}
+  .phone{position:relative}
+  .phone .frame{
+    border:1px solid var(--line);border-radius:24px;overflow:hidden;
+    background:#0B0B10;transition:.24s ease;
+    box-shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+  .phone:hover .frame{transform:translateY(-6px);border-color:rgba(255,176,58,.4)}
+  .phone img{display:block;width:100%;height:auto}
+  .phone .cap{padding:16px 4px 0}
+  .phone .cap .t{font-size:14px;font-weight:700}
+  .phone .cap .d{font-family:var(--mono);font-size:10px;color:var(--text-3);letter-spacing:.1em;margin-top:4px}
+
+  /* ---------- 弦参数表 ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+  th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+  th{
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+    color:var(--text-3);font-weight:400;background:#101016;
+  }
+  td{color:var(--text-2)}
+  tr:last-child td{border-bottom:none}
+  td.mono{font-family:var(--mono);color:var(--amber-2)}
+  .bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--amber),var(--amber-deep))}
+
+  /* ---------- 技术栈 ---------- */
+  .specs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:860px){.specs{grid-template-columns:repeat(2,1fr)}}
+  .spec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .spec .k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--text-3)}
+  .spec .v{font-size:15px;font-weight:700;margin-top:6px}
+
+  /* ---------- 路线 / 提示 ---------- */
+  .note{
+    display:flex;gap:14px;align-items:flex-start;
+    background:rgba(255,176,58,.06);border:1px solid rgba(255,176,58,.25);
+    border-radius:16px;padding:22px;margin-top:26px;
+  }
+  .note .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-top:9px}
+  .note .txt{font-size:13px;color:#C9B79A;line-height:1.8}
+  .note .txt b{color:var(--amber-2)}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line);padding:54px 0;background:#08080C}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .foot .l{display:flex;align-items:center;gap:12px}
+  .foot img{width:26px;height:26px;border-radius:7px}
+  .foot .t{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--text-3)}
+  .foot .r{font-family:var(--mono);font-size:10px;color:#3E3E4A;letter-spacing:.1em}
+  .foot .r a{color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(255,176,58,.35);padding-bottom:1px}
+  .foot .r a:hover{border-bottom-color:var(--amber)}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+
+  .lang-sw{display:inline-flex;align-items:center;gap:6px;background:transparent;
+    border:1px solid var(--line);border-radius:999px;padding:4px 8px;cursor:pointer;
+    margin-left:10px;transition:border-color .18s ease;font:inherit}
+  .lang-sw:hover{border-color:rgba(255,176,58,.55)}
+  .ls-opt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+    color:var(--text-2);padding:2px 5px;border-radius:999px;line-height:1.2;
+    transition:color .18s ease,background-color .18s ease}
+  .ls-opt:hover{color:var(--text)}
+  .ls-opt.on:hover{color:#0d0d11}
+  .ls-opt.on{color:#0d0d11;background:var(--amber);font-weight:700}
+  .ls-div{width:1px;height:12px;background:var(--line)}
+  .lang-sw{-webkit-user-select:none;user-select:none}
+  html[lang="en"] .hero h1{font-size:clamp(34px,6vw,64px)}
+  @media(max-width:640px){.lang-sw{margin-left:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <img src="assets/icon.svg" alt="Guitar Practice">
+    <span class="brand">GUITAR PRACTICE</span>
+    <span class="spacer"></span>
+    <a class="link" href="#features" data-zh="功能" data-en="Features">功能</a>
+    <a class="link" href="#screens" data-zh="界面" data-en="Screens">界面</a>
+    <a class="link" href="#strings" data-zh="弦参数" data-en="Strings">弦参数</a>
+    <a class="link" href="#tech" data-zh="技术栈" data-en="Stack">技术栈</a>
+    <button class="lang-sw" id="langSw" type="button" aria-label="Language"><span class="ls-opt" data-lang="zh">中</span><span class="ls-div"></span><span class="ls-opt" data-lang="en">EN</span></button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <img class="hero-img" src="assets/hero.svg" alt="">
+  <div class="hero-veil"></div>
+  <div class="wrap hero-inner">
+    <span class="badge">ANDROID · JETPACK COMPOSE</span>
+    <h1 data-zh='手机就是你的<br><span class="em">电吉他</span>' data-en='Your phone is<br><span class="em">the guitar</span>'>手机就是你的<br><span class="em">电吉他</span></h1>
+    <p class="en">TUNER · METRONOME · TONE</p>
+    <p class="lead" data-zh='不用接真琴，不用外接设备。六根弦就在屏幕上，按住发声、拨动成音。
+      练习、调音、节拍、音色，四件事放进同一个 App。' data-en='No real guitar, no extra hardware. Six strings live on your screen &mdash; press to sound, pluck to ring. Practice, tuner, metronome and tone, all in one app.'>
+      不用接真琴，不用外接设备。六根弦就在屏幕上，按住发声、拨动成音。
+      练习、调音、节拍、音色，四件事放进同一个 App。
+    </p>
+    <div class="cta">
+      <a class="btn btn-main" href="#features" data-zh='看看它能做什么' data-en='See what it does'>看看它能做什么</a>
+      <a class="btn btn-ghost" href="#screens" data-zh='界面一览' data-en='Browse screens'>界面一览</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-stats">
+      <div class="stat"><div class="n">4</div><div class="l" data-zh='功能面板' data-en='Panels'>功能面板</div></div>
+      <div class="stat"><div class="n">6</div><div class="l" data-zh='根琴弦 · E2 – E4' data-en='Strings &middot; E2&ndash;E4'>根琴弦 · E2 – E4</div></div>
+      <div class="stat"><div class="n">3</div><div class="l" data-zh='种拾音器配置' data-en='Pickup setups'>种拾音器配置</div></div>
+      <div class="stat"><div class="n">40–240</div><div class="l" data-zh='BPM 节拍范围' data-en='BPM range'>BPM 节拍范围</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 功能 ================= -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">01 / FEATURES</div>
+      <h2 data-zh='四块面板，覆盖练琴的全部流程' data-en='Four panels, the whole practice loop'>四块面板，覆盖练琴的全部流程</h2>
+      <p data-zh='底部四个入口对应四种真实使用场景：按住发声练手、听音校准、跟着节拍器走、切换音色找感觉。' data-en='The four bottom entries map to four real scenarios: hold to practice, listen to tune, follow the click, and switch tone to find your feel.'>底部四个入口对应四种真实使用场景：按住发声练手、听音校准、跟着节拍器走、切换音色找感觉。</p>
+    </div>
+
+    <div class="grid g3">
+      <div class="card">
+        <div class="ico">♪</div>
+        <h3 data-zh='练习：按住琴弦直接发声' data-en='Practice: hold a string, hear it'>练习：按住琴弦直接发声</h3>
+        <p data-zh='屏幕上竖排六根弦，从上到下贯通、中间分上下两段，点哪一段都能弹同一根弦。
+            按下起音、抬手收音，配涟漪扩散与琴弦拨弯回弹的动效。' data-en='Six strings run top to bottom, split into two halves &mdash; tap either half to play the same string. Press to attack, release to mute, with ripple and string-bend feedback.'>屏幕上竖排六根弦，从上到下贯通、中间分上下两段，点哪一段都能弹同一根弦。
+           按下起音、抬手收音，配涟漪扩散与琴弦拨弯回弹的动效。</p>
+        <span class="tag">6 弦 · E2 / A2 / D3 / G3 / B3 / E4</span>
+      </div>
+      <div class="card">
+        <div class="ico">◎</div>
+        <h3 data-zh='调音：±50 音分半圆刻度' data-en='Tuner: a &plusmn;50 cent arc'>调音：±50 音分半圆刻度</h3>
+        <p data-zh='半圆刻度盘把 ±50 音分映射到 ±70°，指针随音高实时偏转，也可以直接拖动指针手动读数，
+            松手后读数保留 1.2 秒再交还。' data-en='A semicircular dial maps &plusmn;50 cents onto &plusmn;70&deg;. The needle tracks pitch live, and you can drag it to read manually &mdash; the value holds for 1.2 s after you let go.'>半圆刻度盘把 ±50 音分映射到 ±70°，指针随音高实时偏转，也可以直接拖动指针手动读数，
+           松手后读数保留 1.2 秒再交还。</p>
+        <span class="tag">音分 / 置信度 / 状态</span>
+      </div>
+      <div class="card">
+        <div class="ico">⏱</div>
+        <h3 data-zh='节拍：40–240 BPM' data-en='Metronome: 40&ndash;240 BPM'>节拍：40–240 BPM</h3>
+        <p data-zh='滑杆调节速度，拍号可切换，打开开关后按当前 BPM 稳定打拍。速度与拍号同时显示，练节奏不用另开设备。' data-en='A slider sets the tempo, time signature is switchable, and once enabled it clicks steadily at the current BPM. Tempo and signature show together &mdash; no extra device needed.'>滑杆调节速度，拍号可切换，打开开关后按当前 BPM 稳定打拍。速度与拍号同时显示，练节奏不用另开设备。</p>
+        <span class="tag">BPM 滑杆 · 拍号 · 运行开关</span>
+      </div>
+      <div class="card">
+        <div class="ico">⚡</div>
+        <h3 data-zh='音色：两组档位 + 四个效果器' data-en='Tone: two modes + four effects'>音色：两组档位 + 四个效果器</h3>
+        <p data-zh='干琴是直接输出，电吉他会过载、带箱体感。效果器链上有过载、失真、延时、混响，各带独立旁通开关。' data-en='Clean is direct output; the electric mode adds overdrive and cabinet feel. The chain has overdrive, distortion, delay and reverb, each with its own bypass.'>干琴是直接输出，电吉他会过载、带箱体感。效果器链上有过载、失真、延时、混响，各带独立旁通开关。</p>
+        <span class="tag">OVERDRIVE / DISTORTION / DELAY / REVERB</span>
+      </div>
+      <div class="card">
+        <div class="ico">▤</div>
+        <h3 data-zh='拾音器配置三选一' data-en='Three pickup setups'>拾音器配置三选一</h3>
+        <p data-zh='单单单、单单双、双单双三种常见组合随时切换，界面上会画出对应的线圈数量与磁点分布，随时能看到自己选了什么。' data-en='SSS, HSS and HSH switch anytime, and the UI draws the matching coil count and pole layout so you always see what you picked.'>单单单、单单双、双单双三种常见组合随时切换，界面上会画出对应的线圈数量与磁点分布，随时能看到自己选了什么。</p>
+        <span class="tag">SS / HS / HSH</span>
+      </div>
+      <div class="card">
+        <div class="ico">◆</div>
+        <h3 data-zh='每根弦有自己的音色' data-en='Every string gets its own voice'>每根弦有自己的音色</h3>
+        <p data-zh='按弦的粗细与基频单独计算谐波配比、泛音衰减、推动量和低通系数。粗弦厚而收得快，细弦亮而延音长。' data-en='Harmonic mix, overtone decay, drive and low-pass are computed per string from thickness and fundamental. Thick strings are dark and short; thin ones bright and long.'>按弦的粗细与基频单独计算谐波配比、泛音衰减、推动量和低通系数。粗弦厚而收得快，细弦亮而延音长。</p>
+        <span class="tag">按 thickness 逐弦计算</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 界面 ================= -->
+<section id="screens" class="screens">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">02 / SCREENS</div>
+      <h2 data-zh='四个面板的真实布局' data-en='How the four panels really look'>四个面板的真实布局</h2>
+      <p data-zh='下面四张均为真机实拍截图，已裁去状态栏与导航条：深色底 + 琥珀色强调，等宽字体承担所有读数。' data-en='All four panels below are real screenshots taken on a physical device (status bar and navigation bar cropped out): dark ground, amber accent, and monospace for every readout.'>下面四张均为真机实拍截图，已裁去状态栏与导航条：深色底 + 琥珀色强调，等宽字体承担所有读数。</p>
+    </div>
+    <div class="phone-row">
+      <div class="phone">
+        <div class="frame"><img src="assets/screen_practice.webp" loading="lazy" decoding="async" alt="练习面板"></div>
+        <div class="cap"><div class="t" data-zh='练习' data-en='Practice'>练习</div><div class="d">PRACTICE</div></div>
+      </div>
+      <div class="phone">
+        <div class="frame"><img src="assets/screen_tuner.webp" loading="lazy" decoding="async" alt="调音面板"></div>
+        <div class="cap"><div class="t" data-zh='调音' data-en='Tuner'>调音</div><div class="d">TUNER</div></div>
+      </div>
+      <div class="phone">
+        <div class="frame"><img src="assets/screen_metronome.webp" loading="lazy" decoding="async" alt="节拍面板"></div>
+        <div class="cap"><div class="t" data-zh='节拍' data-en='Metronome'>节拍</div><div class="d">METRONOME</div></div>
+      </div>
+      <div class="phone">
+        <div class="frame"><img src="assets/screen_tone.webp" loading="lazy" decoding="async" alt="音色面板"></div>
+        <div class="cap"><div class="t" data-zh='音色' data-en='Tone'>音色</div><div class="d">TONE</div></div>
+      </div>
+    </div>
+    <div class="note">
+      <div class="dot"></div>
+      <div class="txt" data-zh='进入练习并开始后，底部导航栏会<b>自动收起</b>，把整块屏幕留给指板；退出练习时音频引擎同步停止，不会留残响。' data-en='Once practice starts, the bottom bar <b>auto-hides</b> to give the whole screen to the fretboard; leaving practice stops the audio engine too &mdash; no lingering tails.'>
+        进入练习并开始后，底部导航栏会<b>自动收起</b>，把整块屏幕留给指板；退出练习时音频引擎同步停止，不会留残响。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 弦参数 ================= -->
+<section id="strings">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">03 / STRINGS</div>
+      <h2 data-zh='六根弦的标准调音' data-en='Standard tuning, six strings'>六根弦的标准调音</h2>
+      <p data-zh='A4 = 440 体系下的空弦基频。弦的粗细同时决定屏幕上的线宽和合成时的音色参数，所以越靠左的弦看起来越粗、听起来越厚。' data-en='Open-string fundamentals under A4 = 440. Thickness drives both the on-screen line weight and the synth parameters, so strings further left look thicker and sound darker.'>A4 = 440 体系下的空弦基频。弦的粗细同时决定屏幕上的线宽和合成时的音色参数，所以越靠左的弦看起来越粗、听起来越厚。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th data-zh='弦号' data-en='String'>弦号</th><th data-zh='音名' data-en='Note'>音名</th><th data-zh='基频' data-en='Fundamental'>基频</th><th data-zh='相对粗细' data-en='Rel. thickness'>相对粗细</th><th data-zh='音区' data-en='Range'>音区</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">6</td><td class="mono">E2</td><td>82.41 Hz</td><td style="min-width:180px"><div class="bar" style="width:100%"></div></td><td data-zh='低音' data-en='Low'>低音</td></tr>
+          <tr><td class="mono">5</td><td class="mono">A2</td><td>110.00 Hz</td><td><div class="bar" style="width:83%"></div></td><td data-zh='低音' data-en='Low'>低音</td></tr>
+          <tr><td class="mono">4</td><td class="mono">D3</td><td>146.83 Hz</td><td><div class="bar" style="width:65%"></div></td><td data-zh='低音' data-en='Low'>低音</td></tr>
+          <tr><td class="mono">3</td><td class="mono">G3</td><td>196.00 Hz</td><td><div class="bar" style="width:50%"></div></td><td data-zh='高音' data-en='High'>高音</td></tr>
+          <tr><td class="mono">2</td><td class="mono">B3</td><td>246.94 Hz</td><td><div class="bar" style="width:37%"></div></td><td data-zh='高音' data-en='High'>高音</td></tr>
+          <tr><td class="mono">1</td><td class="mono">E4</td><td>329.63 Hz</td><td><div class="bar" style="width:26%"></div></td><td data-zh='高音' data-en='High'>高音</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 技术栈 ================= -->
+<section id="tech" class="screens">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">04 / UNDER THE HOOD</div>
+      <h2 data-zh='声音是自己算出来的' data-en='The sound is computed, not sampled'>声音是自己算出来的</h2>
+      <p data-zh='没有采样包、没有音频素材文件。所有琴音由代码实时合成：44.1 kHz 单声道，最多 6 个声部同时发声，起音 3 ms、释放 220 ms，再用 tanh 软削波做失真。' data-en='No sample packs, no audio assets. Every note is synthesized in real time: 44.1 kHz mono, up to 6 voices at once, 3 ms attack and 220 ms release, with tanh soft clipping for drive.'>没有采样包、没有音频素材文件。所有琴音由代码实时合成：44.1 kHz 单声道，最多 6 个声部同时发声，起音 3 ms、释放 220 ms，再用 tanh 软削波做失真。</p>
+    </div>
+    <div class="specs">
+      <div class="spec"><div class="k">SAMPLE RATE</div><div class="v">44.1 kHz</div></div>
+      <div class="spec"><div class="k">MAX VOICES</div><div class="v">6</div></div>
+      <div class="spec"><div class="k">ATTACK / RELEASE</div><div class="v">3 / 220 ms</div></div>
+      <div class="spec"><div class="k">COMPOSE BOM</div><div class="v">1.10.5</div></div>
+      <div class="spec"><div class="k">UI KIT</div><div class="v">Miuix 0.9.0</div></div>
+      <div class="spec"><div class="k">KOTLIN / JVM</div><div class="v">17</div></div>
+      <div class="spec"><div class="k">MIN SDK</div><div class="v">24</div></div>
+      <div class="spec"><div class="k">TARGET SDK</div><div class="v">36</div></div>
+    </div>
+    <div class="note">
+      <div class="dot"></div>
+      <div class="txt" data-zh='<b>关于低音：</b>6 弦 82 Hz 在手机小喇叭上放不出来是物理限制，所以合成时叠了一条高八度补偿支路，
+         让低频弦在小喇叭上也能听清；戴耳机时会听到更完整的低频。' data-en='<b>On the low end:</b> 82 Hz on a phone speaker is a physical limit, so a parallel octave-up path is mixed in to keep low strings audible on small drivers. With headphones you get the full bass.'>
+        <b>关于低音：</b>6 弦 82 Hz 在手机小喇叭上放不出来是物理限制，所以合成时叠了一条高八度补偿支路，
+        让低频弦在小喇叭上也能听清；戴耳机时会听到更完整的低频。
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="l">
+      <img src="assets/icon.svg" alt="">
+      <span class="t">GUITAR PRACTICE</span>
+    </div>
+    <div class="r">com.guitar.practice · v1.0 · ANDROID · <a href="privacy.html" data-zh="隐私政策" data-en="Privacy Policy">隐私政策</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY='gp-lang';
+  function detect(){
+    try{var v=localStorage.getItem(KEY);if(v==='zh'||v==='en')return v;}catch(e){}
+    var n=(navigator.language||'zh').toLowerCase();
+    return n.indexOf('zh')===0?'zh':'en';
+  }
+  function apply(lang){
+    var els=document.querySelectorAll('[data-zh]');
+    for(var i=0;i<els.length;i++){
+      var v=els[i].getAttribute(lang==='zh'?'data-zh':'data-en');
+      if(v!==null)els[i].innerHTML=v;
+    }
+    document.documentElement.setAttribute('lang',lang==='zh'?'zh-CN':'en');
+    document.documentElement.setAttribute('data-lang',lang);
+    var opts=document.querySelectorAll('.ls-opt');
+    for(var j=0;j<opts.length;j++){
+      opts[j].className='ls-opt'+(opts[j].getAttribute('data-lang')===lang?' on':'');
+    }
+  }
+  var cur=detect();
+  apply(cur);
+  var btn=document.getElementById('langSw');
+  if(btn){
+    btn.addEventListener('click',function(){
+      cur=(cur==='zh')?'en':'zh';
+      apply(cur);
+      try{localStorage.setItem(KEY,cur);}catch(e){}
+    });
+  }
+})();
+</script>
+</body>
+</html>

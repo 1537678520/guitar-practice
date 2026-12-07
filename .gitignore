@@ -1,0 +1,38 @@
+# 构建产物
+build/
+out/
+*.class
+*.jar
+!tools/kotlin-dsp-sim/out/sim-report.txt
+
+# Android
+local.properties
+*.apk
+*.aab
+.gradle/
+captures/
+
+# 密钥与凭据：绝对不要提交
+*.jks
+*.keystore
+keystore.properties
+*.pem
+.env
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+__pycache__/
+*.pyc
+
+# 草稿
+*.bak
+*.bak2
+*.tmp
+*.swp
+
+# 工具构建产物
+tools/kotlin-dsp-sim/build/
