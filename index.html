@@ -90,6 +90,14 @@
     color:#1A1207;box-shadow:0 10px 30px rgba(232,134,15,.28);
   }
   .btn-ghost{border:1px solid var(--line);color:var(--text-2);background:rgba(21,21,28,.7)}
+  .dl-card{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    margin-top:28px;padding:22px 24px;border-radius:18px;
+    background:linear-gradient(160deg,var(--card),#101016);border:1px solid var(--line)}
+  .dl-title{font-size:17px;font-weight:800}
+  .dl-meta{font-size:13px;color:var(--text-2);margin-top:4px}
+  .dl-sha{font-family:var(--mono);font-size:10.5px;color:var(--text-3);margin-top:6px;word-break:break-all}
+  .dl-actions{display:flex;gap:10px;flex-wrap:wrap}
+  @media(max-width:640px){.dl-card{padding:18px}.dl-actions{width:100%}.dl-actions .btn{flex:1;justify-content:center}}
   .btn-ghost:hover{color:var(--amber);border-color:rgba(255,176,58,.4)}
 
   .hero-stats{
@@ -236,7 +244,8 @@
       练习、调音、节拍、音色，四件事放进同一个 App。
     </p>
     <div class="cta">
-      <a class="btn btn-main" href="#features" data-zh='看看它能做什么' data-en='See what it does'>看看它能做什么</a>
+      <a class="btn btn-main" href="https://github.com/1537678520/guitar-practice/releases/download/v1.1.0/guitar-practice-1.0.apk" download data-zh='下载 APK · v1.0' data-en='Download APK &middot; v1.0'>下载 APK · v1.0</a>
+      <a class="btn btn-ghost" href="#features" data-zh='看看它能做什么' data-en='See what it does'>看看它能做什么</a>
       <a class="btn btn-ghost" href="#screens" data-zh='界面一览' data-en='Browse screens'>界面一览</a>
     </div>
   </div>
@@ -389,6 +398,18 @@
          让低频弦在小喇叭上也能听清；戴耳机时会听到更完整的低频。' data-en='<b>On the low end:</b> 82 Hz on a phone speaker is a physical limit, so a parallel octave-up path is mixed in to keep low strings audible on small drivers. With headphones you get the full bass.'>
         <b>关于低音：</b>6 弦 82 Hz 在手机小喇叭上放不出来是物理限制，所以合成时叠了一条高八度补偿支路，
         让低频弦在小喇叭上也能听清；戴耳机时会听到更完整的低频。
+      </div>
+    </div>
+
+    <div class="dl-card">
+      <div class="dl-info">
+        <div class="dl-title" data-zh='装上试听' data-en='Try it on device'>装上试听</div>
+        <div class="dl-meta" data-zh='Android 7.0+ · 7.2 MB · com.guitar.practice v1.0 · 四架构通用' data-en='Android 7.0+ &middot; 7.2 MB &middot; com.guitar.practice v1.0 &middot; universal'>Android 7.0+ · 7.2 MB · com.guitar.practice v1.0 · 四架构通用</div>
+        <div class="dl-sha">SHA-256 2e657dd3925328ee23a74c4ac8d83bf97df7e12256546539337546e062041cdf</div>
+      </div>
+      <div class="dl-actions">
+        <a class="btn btn-main" href="https://github.com/1537678520/guitar-practice/releases/download/v1.1.0/guitar-practice-1.0.apk" download data-zh='下载安装包' data-en='Download'>下载安装包</a>
+        <a class="btn btn-ghost" href="https://github.com/1537678520/guitar-practice/releases" data-zh='全部版本' data-en='All releases'>全部版本</a>
       </div>
     </div>
   </div>
