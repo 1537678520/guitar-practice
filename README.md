@@ -76,12 +76,19 @@ python3 tools/analyze_wav.py samples/guitar_ref.wav
 
 ### 4. 看展示站点
 
+在线版：**https://1537678520.github.io/guitar-practice/**（GitHub Pages，`gh-pages` 分支）
+
+本地版：
+
 ```bash
 cd web && python3 -m http.server 8000
 # 浏览器打开 http://localhost:8000
 ```
 
 中英双语，右上角切换，选择记在 `localStorage` 的 `gp-lang` 键里。
+
+> 发布机制：`main` 分支里是源码，`web/` 目录是站点源文件；发布时把 `web/` 的内容推到 `gh-pages` 分支根目录。
+> 之所以不用「main 分支 /docs 目录」方案，是因为 `docs/` 已被工程文档占用。
 
 ## 仓库结构
 
