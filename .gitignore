@@ -36,3 +36,6 @@ __pycache__/
 
 # 工具构建产物
 tools/kotlin-dsp-sim/build/
+
+# 安装包：走 Releases 附件，不进 git 历史（7 MB 二进制会污染仓库）
+releases/**/*.apk
