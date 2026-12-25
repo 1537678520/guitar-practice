@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -90,14 +91,6 @@
     color:#1A1207;box-shadow:0 10px 30px rgba(232,134,15,.28);
   }
   .btn-ghost{border:1px solid var(--line);color:var(--text-2);background:rgba(21,21,28,.7)}
-  .dl-card{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
-    margin-top:28px;padding:22px 24px;border-radius:18px;
-    background:linear-gradient(160deg,var(--card),#101016);border:1px solid var(--line)}
-  .dl-title{font-size:17px;font-weight:800}
-  .dl-meta{font-size:13px;color:var(--text-2);margin-top:4px}
-  .dl-sha{font-family:var(--mono);font-size:10.5px;color:var(--text-3);margin-top:6px;word-break:break-all}
-  .dl-actions{display:flex;gap:10px;flex-wrap:wrap}
-  @media(max-width:640px){.dl-card{padding:18px}.dl-actions{width:100%}.dl-actions .btn{flex:1;justify-content:center}}
   .btn-ghost:hover{color:var(--amber);border-color:rgba(255,176,58,.4)}
 
   .hero-stats{
@@ -235,19 +228,18 @@
   <img class="hero-img" src="assets/hero.svg" alt="">
   <div class="hero-veil"></div>
   <div class="wrap hero-inner">
-    <span class="badge">ANDROID · JETPACK COMPOSE</span>
+    <span class="badge">ANDROID · 3.22</span>
     <h1 data-zh='手机就是你的<br><span class="em">电吉他</span>' data-en='Your phone is<br><span class="em">the guitar</span>'>手机就是你的<br><span class="em">电吉他</span></h1>
     <p class="en">TUNER · METRONOME · TONE</p>
-    <p class="lead" data-zh='不用接真琴，不用外接设备。六根弦就在屏幕上，按住发声、拨动成音。
-      练习、调音、节拍、音色，四件事放进同一个 App。' data-en='No real guitar, no extra hardware. Six strings live on your screen &mdash; press to sound, pluck to ring. Practice, tuner, metronome and tone, all in one app.'>
-      不用接真琴，不用外接设备。六根弦就在屏幕上，按住发声、拨动成音。
-      练习、调音、节拍、音色，四件事放进同一个 App。
-    </p>
+<p class="lead" data-zh="从琴头滑到琴桥，在 24 品指板上按弦、扫弦。练真琴时，打开调音器和节拍器。" data-en="Scroll from headstock to bridge. Fret and strum on 24 frets, or use the tuner and metronome with your own guitar.">从琴头滑到琴桥，在 24 品指板上按弦、扫弦。练真琴时，打开调音器和节拍器。</p>
+
+
+
+
     <div class="cta">
-      <a class="btn btn-main" href="https://github.com/1537678520/guitar-practice/releases/download/v1.1.0/guitar-practice-1.0.apk" download data-zh='下载 APK · v1.0' data-en='Download APK &middot; v1.0'>下载 APK · v1.0</a>
-      <a class="btn btn-ghost" href="#features" data-zh='看看它能做什么' data-en='See what it does'>看看它能做什么</a>
+<a id="apk" class="btn btn-main" href="https://github.com/1537678520/guitar-practice/releases/download/v3.22/Guitar-3.22.apk" download data-zh="↓ 下载 Android 版 · 3.22" data-en="↓ Download Android · 3.22">↓ 下载 Android 版 · 3.22</a>
       <a class="btn btn-ghost" href="#screens" data-zh='界面一览' data-en='Browse screens'>界面一览</a>
-    </div>
+    </div><div id="backup" hidden style="text-align:center;margin:14px"><a href="https://github.com/1537678520/guitar-practice/releases/download/v3.22/Guitar-3.22.apk" download data-zh="APK · 3.22" data-en="APK · 3.22">APK · 3.22</a></div>
   </div>
   <div class="wrap">
     <div class="hero-stats">
@@ -271,19 +263,19 @@
     <div class="grid g3">
       <div class="card">
         <div class="ico">♪</div>
-        <h3 data-zh='练习：按住琴弦直接发声' data-en='Practice: hold a string, hear it'>练习：按住琴弦直接发声</h3>
-        <p data-zh='屏幕上竖排六根弦，从上到下贯通、中间分上下两段，点哪一段都能弹同一根弦。
-            按下起音、抬手收音，配涟漪扩散与琴弦拨弯回弹的动效。' data-en='Six strings run top to bottom, split into two halves &mdash; tap either half to play the same string. Press to attack, release to mute, with ripple and string-bend feedback.'>屏幕上竖排六根弦，从上到下贯通、中间分上下两段，点哪一段都能弹同一根弦。
-           按下起音、抬手收音，配涟漪扩散与琴弦拨弯回弹的动效。</p>
+<h3  data-zh="练习：连续 24 品指板" data-en="Practice: 24 continuous frets">练习：连续 24 品指板</h3>
+<p  data-zh="上下滑动浏览琴颈，双指缩放。多指按住不同琴弦，再横向划过琴弦扫奏。" data-en="Scroll the neck, pinch to zoom and hold multiple strings. Swipe across them to strum.">上下滑动浏览琴颈，双指缩放。多指按住不同琴弦，再横向划过琴弦扫奏。</p>
+
+
         <span class="tag">6 弦 · E2 / A2 / D3 / G3 / B3 / E4</span>
       </div>
       <div class="card">
         <div class="ico">◎</div>
         <h3 data-zh='调音：±50 音分半圆刻度' data-en='Tuner: a &plusmn;50 cent arc'>调音：±50 音分半圆刻度</h3>
-        <p data-zh='半圆刻度盘把 ±50 音分映射到 ±70°，指针随音高实时偏转，也可以直接拖动指针手动读数，
-            松手后读数保留 1.2 秒再交还。' data-en='A semicircular dial maps &plusmn;50 cents onto &plusmn;70&deg;. The needle tracks pitch live, and you can drag it to read manually &mdash; the value holds for 1.2 s after you let go.'>半圆刻度盘把 ±50 音分映射到 ±70°，指针随音高实时偏转，也可以直接拖动指针手动读数，
-           松手后读数保留 1.2 秒再交还。</p>
-        <span class="tag">音分 / 置信度 / 状态</span>
+<p  data-zh="未开启麦克风也能点弦名试听标准音。授权后可自动识别或手动锁弦，跟着指针调整音高。" data-en="Tap a string for a reference tone without microphone access. Enable the mic for automatic detection or lock a string and follow the needle.">未开启麦克风也能点弦名试听标准音。授权后可自动识别或手动锁弦，跟着指针调整音高。</p>
+
+
+<span class="tag">A4 = 440 Hz · ±50 cents</span>
       </div>
       <div class="card">
         <div class="ico">⏱</div>
@@ -293,21 +285,21 @@
       </div>
       <div class="card">
         <div class="ico">⚡</div>
-        <h3 data-zh='音色：两组档位 + 四个效果器' data-en='Tone: two modes + four effects'>音色：两组档位 + 四个效果器</h3>
-        <p data-zh='干琴是直接输出，电吉他会过载、带箱体感。效果器链上有过载、失真、延时、混响，各带独立旁通开关。' data-en='Clean is direct output; the electric mode adds overdrive and cabinet feel. The chain has overdrive, distortion, delay and reverb, each with its own bypass.'>干琴是直接输出，电吉他会过载、带箱体感。效果器链上有过载、失真、延时、混响，各带独立旁通开关。</p>
-        <span class="tag">OVERDRIVE / DISTORTION / DELAY / REVERB</span>
+<h3  data-zh="练习音色：失真、明暗与空间" data-en="Practice tone: distortion, brightness and space">练习音色：失真、明暗与空间</h3>
+<p  data-zh="在练习页打开效果设置，分别调整三个滑杆。设置保存在本机，下次练习可以接着用。" data-en="Adjust the three effect sliders in practice mode. Your settings are saved on this device.">在练习页打开效果设置，分别调整三个滑杆。设置保存在本机，下次练习可以接着用。</p>
+<span class="tag">0 – 100%</span>
       </div>
       <div class="card">
         <div class="ico">▤</div>
         <h3 data-zh='拾音器配置三选一' data-en='Three pickup setups'>拾音器配置三选一</h3>
-        <p data-zh='单单单、单单双、双单双三种常见组合随时切换，界面上会画出对应的线圈数量与磁点分布，随时能看到自己选了什么。' data-en='SSS, HSS and HSH switch anytime, and the UI draws the matching coil count and pole layout so you always see what you picked.'>单单单、单单双、双单双三种常见组合随时切换，界面上会画出对应的线圈数量与磁点分布，随时能看到自己选了什么。</p>
-        <span class="tag">SS / HS / HSH</span>
+<p  data-zh="在单单单、单单双和双单双之间切换，用同一段扫弦比较音色。" data-en="Compare the same strum with SSS, HSS and HSH pickup configurations.">在单单单、单单双和双单双之间切换，用同一段扫弦比较音色。</p>
+        <span class="tag">SSS / HSS / HSH</span>
       </div>
       <div class="card">
         <div class="ico">◆</div>
         <h3 data-zh='每根弦有自己的音色' data-en='Every string gets its own voice'>每根弦有自己的音色</h3>
-        <p data-zh='按弦的粗细与基频单独计算谐波配比、泛音衰减、推动量和低通系数。粗弦厚而收得快，细弦亮而延音长。' data-en='Harmonic mix, overtone decay, drive and low-pass are computed per string from thickness and fundamental. Thick strings are dark and short; thin ones bright and long.'>按弦的粗细与基频单独计算谐波配比、泛音衰减、推动量和低通系数。粗弦厚而收得快，细弦亮而延音长。</p>
-        <span class="tag">按 thickness 逐弦计算</span>
+<p  data-zh="每根弦用五个合成单音覆盖不同音区，再按品位调整音高。" data-en="Each string uses five synthesized notes, pitch-shifted to match the fret.">每根弦用五个合成单音覆盖不同音区，再按品位调整音高。</p>
+<span class="tag">6 × 5 · 30 WAV</span>
       </div>
     </div>
   </div>
@@ -319,31 +311,31 @@
     <div class="sec-head">
       <div class="kicker">02 / SCREENS</div>
       <h2 data-zh='四个面板的真实布局' data-en='How the four panels really look'>四个面板的真实布局</h2>
-      <p data-zh='下面四张均为真机实拍截图，已裁去状态栏与导航条：深色底 + 琥珀色强调，等宽字体承担所有读数。' data-en='All four panels below are real screenshots taken on a physical device (status bar and navigation bar cropped out): dark ground, amber accent, and monospace for every readout.'>下面四张均为真机实拍截图，已裁去状态栏与导航条：深色底 + 琥珀色强调，等宽字体承担所有读数。</p>
+<p  data-zh="3.22 真机截图：练习、调音、节拍与音色。" data-en="Version 3.22 on Android: practice, tuner, metronome and tone.">3.22 真机截图：练习、调音、节拍与音色。</p>
     </div>
     <div class="phone-row">
       <div class="phone">
-        <div class="frame"><img src="assets/screen_practice.webp" loading="lazy" decoding="async" alt="练习面板"></div>
+        <div class="frame"><img src="assets/practice-322.webp" loading="lazy" decoding="async" alt="练习面板"></div>
         <div class="cap"><div class="t" data-zh='练习' data-en='Practice'>练习</div><div class="d">PRACTICE</div></div>
       </div>
       <div class="phone">
-        <div class="frame"><img src="assets/screen_tuner.webp" loading="lazy" decoding="async" alt="调音面板"></div>
+        <div class="frame"><img src="assets/tuner-322.webp" loading="lazy" decoding="async" alt="调音面板"></div>
         <div class="cap"><div class="t" data-zh='调音' data-en='Tuner'>调音</div><div class="d">TUNER</div></div>
       </div>
       <div class="phone">
-        <div class="frame"><img src="assets/screen_metronome.webp" loading="lazy" decoding="async" alt="节拍面板"></div>
+        <div class="frame"><img src="assets/metronome-322.webp" loading="lazy" decoding="async" alt="节拍面板"></div>
         <div class="cap"><div class="t" data-zh='节拍' data-en='Metronome'>节拍</div><div class="d">METRONOME</div></div>
       </div>
       <div class="phone">
-        <div class="frame"><img src="assets/screen_tone.webp" loading="lazy" decoding="async" alt="音色面板"></div>
+        <div class="frame"><img src="assets/tone-322.webp" loading="lazy" decoding="async" alt="音色面板"></div>
         <div class="cap"><div class="t" data-zh='音色' data-en='Tone'>音色</div><div class="d">TONE</div></div>
       </div>
     </div>
     <div class="note">
       <div class="dot"></div>
-      <div class="txt" data-zh='进入练习并开始后，底部导航栏会<b>自动收起</b>，把整块屏幕留给指板；退出练习时音频引擎同步停止，不会留残响。' data-en='Once practice starts, the bottom bar <b>auto-hides</b> to give the whole screen to the fretboard; leaving practice stops the audio engine too &mdash; no lingering tails.'>
-        进入练习并开始后，底部导航栏会<b>自动收起</b>，把整块屏幕留给指板；退出练习时音频引擎同步停止，不会留残响。
-      </div>
+<div class="txt" data-zh="3.22 更新说明：顶部返回，当前版本单独展示，点击历史版本卡片即可展开详情。" data-en="3.22 release notes: back navigation at the top, a highlighted current version and expandable history cards.">3.22 更新说明：顶部返回，当前版本单独展示，点击历史版本卡片即可展开详情。</div>
+
+
     </div>
   </div>
 </section>
@@ -354,7 +346,7 @@
     <div class="sec-head">
       <div class="kicker">03 / STRINGS</div>
       <h2 data-zh='六根弦的标准调音' data-en='Standard tuning, six strings'>六根弦的标准调音</h2>
-      <p data-zh='A4 = 440 体系下的空弦基频。弦的粗细同时决定屏幕上的线宽和合成时的音色参数，所以越靠左的弦看起来越粗、听起来越厚。' data-en='Open-string fundamentals under A4 = 440. Thickness drives both the on-screen line weight and the synth parameters, so strings further left look thicker and sound darker.'>A4 = 440 体系下的空弦基频。弦的粗细同时决定屏幕上的线宽和合成时的音色参数，所以越靠左的弦看起来越粗、听起来越厚。</p>
+<p  data-zh="以 A4 = 440 Hz 为基准，从六弦到一弦依次为 E2、A2、D3、G3、B3、E4。" data-en="Standard tuning at A4 = 440 Hz, from string 6 to 1: E2, A2, D3, G3, B3, E4.">以 A4 = 440 Hz 为基准，从六弦到一弦依次为 E2、A2、D3、G3、B3、E4。</p>
     </div>
     <div class="table-wrap">
       <table>
@@ -380,37 +372,25 @@
     <div class="sec-head">
       <div class="kicker">04 / UNDER THE HOOD</div>
       <h2 data-zh='声音是自己算出来的' data-en='The sound is computed, not sampled'>声音是自己算出来的</h2>
-      <p data-zh='没有采样包、没有音频素材文件。所有琴音由代码实时合成：44.1 kHz 单声道，最多 6 个声部同时发声，起音 3 ms、释放 220 ms，再用 tanh 软削波做失真。' data-en='No sample packs, no audio assets. Every note is synthesized in real time: 44.1 kHz mono, up to 6 voices at once, 3 ms attack and 220 ms release, with tanh soft clipping for drive.'>没有采样包、没有音频素材文件。所有琴音由代码实时合成：44.1 kHz 单声道，最多 6 个声部同时发声，起音 3 ms、释放 220 ms，再用 tanh 软削波做失真。</p>
+<p  data-zh="练习页使用 30 个预先合成的单声道 WAV 单音。按弦时根据弦号和品位选音，实时变调、混音并加入效果。" data-en="Practice uses 30 synthesized mono WAV notes. The mixer selects a note by string and fret, then adjusts pitch and applies effects in real time.">练习页使用 30 个预先合成的单声道 WAV 单音。按弦时根据弦号和品位选音，实时变调、混音并加入效果。</p>
     </div>
     <div class="specs">
-      <div class="spec"><div class="k">SAMPLE RATE</div><div class="v">44.1 kHz</div></div>
-      <div class="spec"><div class="k">MAX VOICES</div><div class="v">6</div></div>
-      <div class="spec"><div class="k">ATTACK / RELEASE</div><div class="v">3 / 220 ms</div></div>
-      <div class="spec"><div class="k">COMPOSE BOM</div><div class="v">1.10.5</div></div>
-      <div class="spec"><div class="k">UI KIT</div><div class="v">Miuix 0.9.0</div></div>
-      <div class="spec"><div class="k">KOTLIN / JVM</div><div class="v">17</div></div>
-      <div class="spec"><div class="k">MIN SDK</div><div class="v">24</div></div>
-      <div class="spec"><div class="k">TARGET SDK</div><div class="v">36</div></div>
+<div class="spec"><div class="k">SOURCE RATE</div><div class="v">24 kHz</div></div>
+<div class="spec"><div class="k">STRINGS</div><div class="v">6</div></div>
+<div class="spec"><div class="k">SOURCE NOTES</div><div class="v">30</div></div>
+<div class="spec"><div class="k">FRETS</div><div class="v">24</div></div>
+<div class="spec"><div class="k">PCM</div><div class="v">16 bit</div></div>
+<div class="spec"><div class="k">PICKUPS</div><div class="v">3</div></div>
+<div class="spec"><div class="k">A4</div><div class="v">440 Hz</div></div>
+<div class="spec"><div class="k">VERSION</div><div class="v">3.22</div></div>
     </div>
     <div class="note">
       <div class="dot"></div>
-      <div class="txt" data-zh='<b>关于低音：</b>6 弦 82 Hz 在手机小喇叭上放不出来是物理限制，所以合成时叠了一条高八度补偿支路，
-         让低频弦在小喇叭上也能听清；戴耳机时会听到更完整的低频。' data-en='<b>On the low end:</b> 82 Hz on a phone speaker is a physical limit, so a parallel octave-up path is mixed in to keep low strings audible on small drivers. With headphones you get the full bass.'>
-        <b>关于低音：</b>6 弦 82 Hz 在手机小喇叭上放不出来是物理限制，所以合成时叠了一条高八度补偿支路，
-        让低频弦在小喇叭上也能听清；戴耳机时会听到更完整的低频。
-      </div>
-    </div>
+<div class="txt" data-zh="手机扬声器可能听不清六弦的低音。戴上耳机，再比较不同拾音器的声音。" data-en="Phone speakers may soften the lowest string. Try headphones to compare pickup sounds.">手机扬声器可能听不清六弦的低音。戴上耳机，再比较不同拾音器的声音。</div>
 
-    <div class="dl-card">
-      <div class="dl-info">
-        <div class="dl-title" data-zh='装上试听' data-en='Try it on device'>装上试听</div>
-        <div class="dl-meta" data-zh='Android 7.0+ · 7.2 MB · com.guitar.practice v1.0 · 四架构通用' data-en='Android 7.0+ &middot; 7.2 MB &middot; com.guitar.practice v1.0 &middot; universal'>Android 7.0+ · 7.2 MB · com.guitar.practice v1.0 · 四架构通用</div>
-        <div class="dl-sha">SHA-256 2e657dd3925328ee23a74c4ac8d83bf97df7e12256546539337546e062041cdf</div>
-      </div>
-      <div class="dl-actions">
-        <a class="btn btn-main" href="https://github.com/1537678520/guitar-practice/releases/download/v1.1.0/guitar-practice-1.0.apk" download data-zh='下载安装包' data-en='Download'>下载安装包</a>
-        <a class="btn btn-ghost" href="https://github.com/1537678520/guitar-practice/releases" data-zh='全部版本' data-en='All releases'>全部版本</a>
-      </div>
+
+
+
     </div>
   </div>
 </section>
@@ -421,11 +401,20 @@
       <img src="assets/icon.svg" alt="">
       <span class="t">GUITAR PRACTICE</span>
     </div>
-    <div class="r">com.guitar.practice · v1.0 · ANDROID · <a href="privacy.html" data-zh="隐私政策" data-en="Privacy Policy">隐私政策</a></div>
+    <div class="r">com.guitar.practice · v3.22 · ANDROID · <a href="privacy.html" data-zh="隐私政策" data-en="Privacy Policy">隐私政策</a></div>
   </div>
 </footer>
 
 <script>
+(async()=>{try{
+const c=new AbortController(),timer=setTimeout(()=>c.abort(),5000),repo='1537678520/guitar-practice';
+const res=await fetch('https://api.github.com/repos/'+repo+'/releases/latest',{cache:'no-store',signal:c.signal});if(!res.ok)return;const r=await res.json();clearTimeout(timer);
+if(r.draft||r.prerelease||!/^v?\d+(\.\d+)*$/i.test(r.tag_name))return;
+const v=r.tag_name.replace(/^v/i,''),parts=v.split('.').map(Number);for(let i=0;i<Math.max(2,parts.length);i++){const d=(parts[i]||0)-([3,22][i]||0);if(d<0)return;if(d>0)break;}
+const files=r.assets.filter(x=>x.state==='uploaded'&&x.size>0&&/\.apk$/i.test(x.name)&&!/(debug|unsigned|test)/i.test(x.name));const f=files.find(x=>/universal/i.test(x.name))||(files.length===1?files[0]:null);
+const b=document.getElementById('apk'),direct=f&&f.browser_download_url.startsWith('https://github.com/'+repo+'/releases/download/');
+b.href=direct?f.browser_download_url:'https://github.com/'+repo+'/releases/latest';b.removeAttribute('download');b.dataset.zh=(direct?'↓ 下载 Android 版 · ':'GitHub 发布页 · ')+v;b.dataset.en=(direct?'↓ Download Android · ':'GitHub Release · ')+v;b.textContent=document.documentElement.lang.startsWith('zh')?b.dataset.zh:b.dataset.en;document.getElementById('backup').hidden=false;
+}catch(e){}})();</script><script>
 (function(){
   var KEY='gp-lang';
   function detect(){
